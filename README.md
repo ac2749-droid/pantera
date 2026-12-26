@@ -2,7 +2,7 @@
 
 A calorie and nutrient tracker for Android. Search about 700,000 foods on your phone, scan a barcode, or just say what you ate. No account needed, no ads.
 
-**[Download the app for Android](../../releases/latest)**
+**[Download the app for Android](../../releases/latest)** · **[Open the web version for iPhone and iPad](https://ac2749-droid.github.io/pantera/app/)**
 
 Pantera is an early test version made by one person. Food numbers can be wrong, so check them against the label.
 
@@ -33,7 +33,7 @@ Pantera is an early test version made by one person. Food numbers can be wrong, 
 
 ## Try it
 
-You need an Android phone running Android 7.0 or newer. There is no iPhone version.
+You need an Android phone running Android 7.0 or newer.
 
 1. On your phone, open the **[latest release](../../releases/latest)** and download the file ending in `.apk` (about 150 MB).
 2. Open the downloaded file. Android will ask you to allow installing apps from your browser or files app. Allow it.
@@ -41,6 +41,21 @@ You need an Android phone running Android 7.0 or newer. There is no iPhone versi
 4. Open Pantera. The first start takes a few seconds while the food database is set up.
 
 Keep about 500 MB free for the first start. The app uses about 350 MB afterwards. To update later, install the newer file over the app you have.
+
+## iPhone and iPad
+
+There is no App Store app. A free web version runs in the browser instead:
+
+1. Open **<https://ac2749-droid.github.io/pantera/app/>** in Safari.
+2. Tap the **Share** button.
+3. Tap **Add to Home Screen**, then **Add**.
+
+It differs from the Android app:
+
+- It has about 8,000 common foods built in, not the big food database. Barcode lookups need internet.
+- There is no home screen widget, no reminders and no nutrition label scanning.
+- Your diary is kept by the browser on that device. Save a backup file from Settings now and then.
+- It is new and has not yet been tried on a real iPhone or iPad.
 
 ## Good to know
 
