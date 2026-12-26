@@ -1,4 +1,4 @@
-const CACHE = 'pantera-1798258471131';
+const CACHE = 'pantera-1798261176282';
 const HOME = '/pantera/app/';
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.add(HOME))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
