@@ -15,19 +15,22 @@
   a.open { background: linear-gradient(90deg, #e0338a, #6c46f0); color: #fff; }
   button { background: transparent; border: 1px solid #4a3d86; color: #38e1ff; }
   a { color: #38e1ff; }
+  a.web { display: block; margin: 12px 0; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
   <h1 id="title">A meal shared from Pantera</h1>
   <div id="good" hidden>
-    <p>Open it in Pantera to check it and add it to your diary.</p>
+    <p id="how">Open it in Pantera to check it and add it to your diary.</p>
     <a class="open" id="open" href="#">Open in Pantera</a>
     <button id="copy" type="button">Copy the meal code instead</button>
+    <a class="web" id="web" href="#">Open in the web version</a>
     <p id="note">With the code, open Pantera and go to My foods, Import meal, then paste.</p>
   </div>
   <p id="bad" hidden>This link is incomplete. Ask for it to be sent again.</p>
-  <p>No Pantera yet? <a href="https://github.com/ac2749-droid/pantera/releases/latest">Get it for Android</a>, then tap the link again.</p>
+  <p>No Pantera yet? <a href="https://github.com/ac2749-droid/pantera/releases/latest">Get it for Android</a>, or on iPhone and iPad <a href="app/">open the web version</a> and add it to your Home Screen.</p>
 </main>
 <script>
   // The meal is the part after "#". Browsers don't send that part to any server.
@@ -36,6 +39,12 @@
   document.getElementById(good ? 'good' : 'bad').hidden = false;
   if (good) {
     document.getElementById('open').href = 'pantera://meal?c=' + code;
+    document.getElementById('web').href = 'app/#meal=' + code;
+    // An iPhone or iPad has no app to open, and a Home Screen icon keeps its own diary apart from Safari's
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent))) {
+      document.getElementById('open').hidden = true;
+      document.getElementById('how').textContent = 'Copy the code, then open Pantera from your Home Screen.';
+    }
     document.getElementById('copy').onclick = function () {
       var button = this;
       navigator.clipboard.writeText('PANTERA1:' + code).then(
