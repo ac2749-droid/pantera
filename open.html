@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>A meal shared from Pantera</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0b0720; color: #f2efff; font-family: system-ui, sans-serif; }
+  main { max-width: 360px; padding: 24px; text-align: center; }
+  h1 { font-size: 22px; }
+  p { color: #b3a8d9; line-height: 1.45; }
+  a.open, button { display: block; box-sizing: border-box; width: 100%; margin: 12px 0; padding: 15px; border-radius: 14px; font: 700 16px system-ui, sans-serif; text-decoration: none; }
+  a.open { background: linear-gradient(90deg, #e0338a, #6c46f0); color: #fff; }
+  button { background: transparent; border: 1px solid #4a3d86; color: #38e1ff; }
+  a { color: #38e1ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">A meal shared from Pantera</h1>
+  <div id="good" hidden>
+    <p>Open it in Pantera to check it and add it to your diary.</p>
+    <a class="open" id="open" href="#">Open in Pantera</a>
+    <button id="copy" type="button">Copy the meal code instead</button>
+    <p id="note">With the code, open Pantera and go to My foods, Import meal, then paste.</p>
+  </div>
+  <p id="bad" hidden>This link is incomplete. Ask for it to be sent again.</p>
+  <p>No Pantera yet? <a href="https://github.com/ac2749-droid/pantera/releases/latest">Get it for Android</a>, then tap the link again.</p>
+</main>
+<script>
+  // The meal is the part after "#". Browsers don't send that part to any server.
+  var code = location.hash.slice(1);
+  var good = /^[A-Za-z0-9_-]{20,20000}$/.test(code);
+  document.getElementById(good ? 'good' : 'bad').hidden = false;
+  if (good) {
+    document.getElementById('open').href = 'pantera://meal?c=' + code;
+    document.getElementById('copy').onclick = function () {
+      var button = this;
+      navigator.clipboard.writeText('PANTERA1:' + code).then(
+        function () { button.textContent = 'Copied'; },
+        function () { document.getElementById('note').textContent = 'PANTERA1:' + code; }
+      );
+    };
+  }
+</script>
+</body>
+</html>
